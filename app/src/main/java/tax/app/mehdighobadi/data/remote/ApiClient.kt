@@ -3,9 +3,9 @@ package tax.app.mehdighobadi.data.remote
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import com.google.gson.Gson
-import okhttp3.HttpException
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.HttpException
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
@@ -80,6 +80,7 @@ class ApiClient private constructor(context: Context) {
         /**
          * آدرس پایه API — دامنه نهایی پروژه.
          * فاز ۲: پس از صدور SSL روی mytx.ir همین آدرس تست می‌شود.
+         * (در فاز بعد به BuildConfig.API_BASE_URL مهاجرت می‌کند تا Staging جدا باشد)
          */
         const val BASE_URL = "https://mytx.ir/api/v1/"
 
