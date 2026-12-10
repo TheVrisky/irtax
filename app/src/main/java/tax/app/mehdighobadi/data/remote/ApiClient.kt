@@ -1,0 +1,94 @@
+package tax.app.mehdighobadi.data.remote
+
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import com.google.gson.Gson
+import okhttp3.HttpException
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+
+/**
+ * نقطه دسترسی واحد به شبکه.
+ * استفاده: ApiClient.get(context).api  و  ApiClient.get(context).tokenStore
+ */
+class ApiClient private constructor(context: Context) {
+
+    val tokenStore = TokenStore(context)
+
+    /** UI این callback را به navigate-to-login وصل می‌کند */
+    var onUnauthorized: () -> Unit = {}
+
+    val api: ApiService by lazy { buildRetrofit(context).create(ApiService::class.java) }
+
+    private fun buildRetrofit(context: Context): Retrofit {
+        val debuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+
+        val logging = HttpLoggingInterceptor().apply {
+            level = if (debuggable) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.BASIC
+        }
+
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(tokenStore))
+            .addInterceptor(UnauthorizedInterceptor(tokenStore) { onUnauthorized() })
+            .addInterceptor(logging)
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build()
+
+        return Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    /**
+     * اجرای امن هر فراخوانی: پاکت سرور را به ApiResult تبدیل می‌کند و
+     * خطاهای HTTP و شبکه را هم به شکل یکدست برمی‌گرداند.
+     */
+    suspend fun <T> call(block: suspend () -> ApiEnvelope<T>): ApiResult<T> = try {
+        val env = block()
+        if (env.errors.isNullOrEmpty()) {
+            ApiResult.Success(env.data, env.message)
+        } else {
+            ApiResult.Failure(env.message ?: "درخواست تأیید نشد.", env.errors, ApiResult.Kind.VALIDATION)
+        }
+    } catch (e: HttpException) {
+        val env = parseErrorBody(e)
+        if (e.code() == 401) {
+            ApiResult.Failure(env?.message ?: "احراز هویت نامعتبر است.", env?.errors, ApiResult.Kind.UNAUTHORIZED)
+        } else {
+            ApiResult.Failure(env?.message ?: "خطای سرور (کد ${e.code()}).", env?.errors)
+        }
+    } catch (e: IOException) {
+        ApiResult.Failure("اتصال به سرور برقرار نشد؛ اینترنت را بررسی کنید.", null, ApiResult.Kind.NETWORK)
+    }
+
+    private fun parseErrorBody(e: HttpException): ApiEnvelope<Unit?>? = try {
+        val raw = e.response()?.errorBody()?.string()
+        raw?.let { Gson().fromJson(it, ApiEnvelope::class.java) }
+    } catch (_: Exception) {
+        null
+    }
+
+    companion object {
+
+        /**
+         * آدرس پایه API — دامنه نهایی پروژه.
+         * فاز ۲: پس از صدور SSL روی mytx.ir همین آدرس تست می‌شود.
+         */
+        const val BASE_URL = "https://mytx.ir/api/v1/"
+
+        @Volatile
+        private var instance: ApiClient? = null
+
+        fun get(context: Context): ApiClient =
+            instance ?: synchronized(this) {
+                instance ?: ApiClient(context.applicationContext).also { instance = it }
+            }
+    }
+}

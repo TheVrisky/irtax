@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- اپ کاملاً آفلاین است؛ هیچ دسترسی شبکه‌ای لازم نیست -->
+    <!-- فاز ۲-ب: اتصال هیبرید به سرور — قوانین همچنان آفلاین (TaxData) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
