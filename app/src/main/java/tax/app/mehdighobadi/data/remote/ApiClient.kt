@@ -3,6 +3,7 @@ package tax.app.mehdighobadi.data.remote
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.HttpException
@@ -25,7 +26,7 @@ class ApiClient private constructor(context: Context) {
     val api: ApiService by lazy { buildRetrofit(context).create(ApiService::class.java) }
 
     private fun buildRetrofit(context: Context): Retrofit {
-        val debuggable = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        val debuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
 
         val logging = HttpLoggingInterceptor().apply {
             level = if (debuggable) HttpLoggingInterceptor.Level.BODY else HttpLoggingInterceptor.Level.BASIC
@@ -68,9 +69,14 @@ class ApiClient private constructor(context: Context) {
         ApiResult.Failure("اتصال به سرور برقرار نشد؛ اینترنت را بررسی کنید.", null, ApiResult.Kind.NETWORK)
     }
 
+    /**
+     * بدنه خطای HTTP را به پاکت استاندارد تبدیل می‌کند.
+     * نکته: با TypeToken نوع کامل generic را به Gson می‌دهیم (Class با star projection خطای نوع می‌دهد).
+     */
     private fun parseErrorBody(e: HttpException): ApiEnvelope<Unit?>? = try {
-        val raw = e.response()?.errorBody()?.string()
-        raw?.let { Gson().fromJson(it, ApiEnvelope::class.java) }
+        val raw = e.response()?.errorBody()?.string() ?: return null
+        val type = object : TypeToken<ApiEnvelope<Unit?>>() {}.type
+        Gson().fromJson<ApiEnvelope<Unit?>>(raw, type)
     } catch (_: Exception) {
         null
     }
