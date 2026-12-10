@@ -73,12 +73,14 @@ class ApiClient private constructor(context: Context) {
      * بدنه خطای HTTP را به پاکت استاندارد تبدیل می‌کند.
      * نکته: با TypeToken نوع کامل generic را به Gson می‌دهیم (Class با star projection خطای نوع می‌دهد).
      */
-    private fun parseErrorBody(e: HttpException): ApiEnvelope<Unit?>? = try {
+    private fun parseErrorBody(e: HttpException): ApiEnvelope<Unit?>? {
         val raw = e.response()?.errorBody()?.string() ?: return null
-        val type = object : TypeToken<ApiEnvelope<Unit?>>() {}.type
-        Gson().fromJson<ApiEnvelope<Unit?>>(raw, type)
-    } catch (_: Exception) {
-        null
+        return try {
+            val type = object : TypeToken<ApiEnvelope<Unit?>>() {}.type
+            Gson().fromJson<ApiEnvelope<Unit?>>(raw, type)
+        } catch (_: Exception) {
+            null
+        }
     }
 
     companion object {
