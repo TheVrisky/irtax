@@ -10,7 +10,7 @@ import com.google.android.material.chip.Chip
 import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
 import tax.app.mehdighobadi.data.Chapter
-import tax.app.mehdighobadi.data.TaxData
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentHomeBinding
 import tax.app.mehdighobadi.theme.ThemeManager
 import tax.app.mehdighobadi.ui.common.addPressScale
@@ -28,6 +28,7 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val repo by lazy { AppRepository.get(requireContext()) }
+    private val tax by lazy { TaxRepository.get(requireContext()) } // فاز ۲-ب-نهایی: منبع قوانین از Repository
     private val themeManager by lazy { ThemeManager(requireContext()) }
 
     override fun onCreateView(
@@ -76,7 +77,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun refresh() {
-        val chapters = TaxData.content.chapters
+        val chapters = tax.chapters
         val total = repo.totalArticles()
         val read = repo.readCount()
         val progress = repo.overallProgress()
@@ -134,13 +135,13 @@ class HomeFragment : Fragment() {
 
     private fun openReader(chapterId: String? = null, index: Int = 0) {
         val ref = repo.lastReadRef()
-        val targetChapter = chapterId ?: ref?.chapterId ?: TaxData.content.chapters.first().id
+        val targetChapter = chapterId ?: ref?.chapterId ?: tax.chapters.first().id
         val targetIndex = if (chapterId == null) ref?.articleIndex ?: 0 else index
         startActivity(ReaderActivity.intent(requireContext(), targetChapter, targetIndex))
     }
 
     private fun openSuggestion() {
-        val suggestion = repo.smartSuggestion() ?: TaxData.content.chapters.first()
+        val suggestion = repo.smartSuggestion() ?: tax.chapters.first()
         startActivity(ReaderActivity.intent(requireContext(), suggestion.id, 0))
     }
 

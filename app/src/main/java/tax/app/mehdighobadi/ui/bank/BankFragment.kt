@@ -13,7 +13,8 @@ import androidx.recyclerview.widget.RecyclerView
 import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
 import tax.app.mehdighobadi.data.Chapter
-import tax.app.mehdighobadi.data.TaxData
+import tax.app.mehdighobadi.data.SearchHit
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentBankBinding
 import tax.app.mehdighobadi.databinding.ItemChapterBinding
 import tax.app.mehdighobadi.theme.ThemeManager
@@ -28,6 +29,7 @@ class BankFragment : Fragment() {
     private var _binding: FragmentBankBinding? = null
     private val binding get() = _binding!!
     private val repo by lazy { AppRepository.get(requireContext()) }
+    private val tax by lazy { TaxRepository.get(requireContext()) } // فاز ۲-ب-نهایی: منبع قوانین از Repository
     private val themeManager by lazy { ThemeManager(requireContext()) }
 
     override fun onCreateView(
@@ -43,7 +45,7 @@ class BankFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.rvBank.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvBank.adapter = ChapterAdapter(repo, themeManager) { chapterId, index ->
+        binding.rvBank.adapter = ChapterAdapter(repo, tax, themeManager) { chapterId, index ->
             startActivity(ReaderActivity.intent(requireContext(), chapterId, index))
         }
 
@@ -74,7 +76,7 @@ class BankFragment : Fragment() {
         val trimmed = query.trim()
         val adapter = binding.rvBank.adapter as ChapterAdapter
         if (trimmed.length >= 2) {
-            val results = TaxData.searchInContent(trimmed)
+            val results = tax.search(trimmed)
             adapter.showResults(results)
             binding.emptyState.visibility = if (results.isEmpty()) View.VISIBLE else View.GONE
             binding.tvEmpty.text = getString(R.string.no_results)
@@ -96,6 +98,7 @@ class BankFragment : Fragment() {
 
 class ChapterAdapter(
     private val repo: AppRepository,
+    private val tax: TaxRepository,
     private val themeManager: ThemeManager,
     private val onOpen: (chapterId: String, articleIndex: Int) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -107,12 +110,12 @@ class ChapterAdapter(
     private var rows: List<Row> = emptyList()
 
     fun showChapters() {
-        rows = TaxData.content.chapters.map { ChapterRow(it) }
+        rows = tax.chapters.map { ChapterRow(it) }
         notifyDataSetChanged()
     }
 
-    fun showResults(results: List<Pair<String, String>>) {
-        rows = results.map { ResultRow(it.first, it.second) }
+    fun showResults(results: List<SearchHit>) {
+        rows = results.map { ResultRow(it.chapterId, it.title) }
         notifyDataSetChanged()
     }
 
@@ -150,7 +153,7 @@ class ChapterAdapter(
                 b.tvChapterProgress.text = ""
                 b.progressChapter.progress = 0
                 b.root.setOnClickListener {
-                    val chapter = TaxData.content.chapters.find { it.id == row.chapterId }
+                    val chapter = tax.findChapter(row.chapterId)
                     if (chapter != null) onOpen(chapter.id, 0)
                 }
             }

@@ -7,8 +7,17 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
- * تعریف endpoint ها — مسیرها نسبی به BASE_URL هستند.
+ * تعریف endpoint ها — مسیرها نسبی به BuildConfig.API_BASE_URL هستند.
  * هدرهای Accept و Authorization توسط AuthInterceptor به همه درخواست‌ها اضافه می‌شود.
+ *
+ * ═══ الگوی افزودن endpoint جدید (فاز ۳ به بعد — محتوا از پنل Filament) ═══
+ *  ۱) مدل داده: در ApiModels.kt یک data class بساز که با پاکت {data, message, errors} سرور بخواند.
+ *  ۲) تابع suspend: به همین interface اضافه کن؛ برگشت همیشه ApiEnvelope<T> باشد
+ *     (لیست‌های صفحه‌بندی‌شده: ApiEnvelope<Page<T>>، فیلترها با @Query، مسیرها با @Path).
+ *  ۳) مصرف در UI: ApiClient.get(context).call { api.endpoint(...) } → ApiResult<T>
+ *     کد 401 خودکار توسط UnauthorizedInterceptor مدیریت می‌شود؛ خطاها با پیام فارسی آماده‌اند.
+ *  ۴) داده‌ی محلی: برای محتوایی که باید کش شود (مثل قوانین فاز ۴)، خواندن فقط از
+ *     TaxRepository انجام می‌شود و Repository تصمیم می‌گیرد از Room یا API بخواند.
  */
 interface ApiService {
 
@@ -48,4 +57,8 @@ interface ApiService {
 
     @POST("conversations/{id}/messages")
     suspend fun sendMessage(@Path("id") id: String, @Body body: SendMessageRequest): ApiEnvelope<ConversationMessage>
+
+    // ---------- قوانین (فاز ۴ — سمت سرور آماده شود فعال می‌کنیم) ----------
+    // @GET("laws")
+    // suspend fun laws(@Query("updated_since") updatedSince: String? = null): ApiEnvelope<Page<LawChapter>>
 }

@@ -12,11 +12,16 @@ import java.util.Locale
  * - نشان‌گذاری مواد (علاقه‌مندی‌ها)
  * - آمار مطالعه (مواد خوانده‌شده، روزهای فعالیت، آخرین مطالعه)
  * - موتور پیشنهاد هوشمند ساده بر اساس روند مطالعه
+ *
+ * فاز ۲-ب-نهایی: به منبع قوانین از طریق TaxDataSource وصل است (نه مستقیم به TaxData)
+ * تا در فاز ۴ با تعویض منبع به API/Room، این کلاس هم بدون تغییر کار کند.
  */
 class AppRepository private constructor(context: Context) {
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    private val tax: TaxDataSource = LocalTaxDataSource
 
     // ---------- نشان‌گذاری‌ها ----------
 
@@ -71,18 +76,18 @@ class AppRepository private constructor(context: Context) {
     fun readCount(): Int = readSet().count { key ->
         val parts = key.split(":")
         parts.size == 2 &&
-            TaxData.content.chapters.any { ch ->
+            tax.content.chapters.any { ch ->
                 ch.id == parts[0] && (parts[1].toIntOrNull() ?: -1) in ch.articles.indices
             }
     }
 
     fun chapterReadCount(chapterId: String): Int {
-        val chapter = TaxData.content.chapters.find { it.id == chapterId } ?: return 0
+        val chapter = tax.content.chapters.find { it.id == chapterId } ?: return 0
         val prefix = "$chapterId:"
         return readSet().count { it.startsWith(prefix) && (it.removePrefix(prefix).toIntOrNull() ?: -1) in chapter.articles.indices }
     }
 
-    fun totalArticles(): Int = TaxData.content.chapters.sumOf { it.articles.size }
+    fun totalArticles(): Int = tax.content.chapters.sumOf { it.articles.size }
 
     /** پیشرفت کل ۰ تا ۱ */
     fun overallProgress(): Float {
@@ -92,7 +97,7 @@ class AppRepository private constructor(context: Context) {
     }
 
     fun chapterProgress(chapterId: String): Float {
-        val chapter = TaxData.content.chapters.find { it.id == chapterId } ?: return 0f
+        val chapter = tax.content.chapters.find { it.id == chapterId } ?: return 0f
         if (chapter.articles.isEmpty()) return 0f
         return chapterReadCount(chapterId).toFloat() / chapter.articles.size
     }
@@ -115,7 +120,7 @@ class AppRepository private constructor(context: Context) {
      * اگر همه کامل شده باشد null برمی‌گردد.
      */
     fun smartSuggestion(): Chapter? {
-        val chapters = TaxData.content.chapters
+        val chapters = tax.content.chapters
         val nextFromLast = lastReadRef()?.let { last ->
             val i = chapters.indexOfFirst { it.id == last.chapterId }
             chapters.getOrNull(i + 1)?.takeIf { chapterProgress(it.id) < 1f }
@@ -133,14 +138,14 @@ class AppRepository private constructor(context: Context) {
 
     data class ArticleRef(val chapterId: String, val articleIndex: Int) {
         fun isValid(): Boolean {
-            val chapter = TaxData.content.chapters.find { it.id == chapterId } ?: return false
+            val chapter = LocalTaxDataSource.content.chapters.find { it.id == chapterId } ?: return false
             return articleIndex in chapter.articles.indices
         }
-        fun chapter(): Chapter? = TaxData.content.chapters.find { it.id == chapterId }
+        fun chapter(): Chapter? = LocalTaxDataSource.content.chapters.find { it.id == chapterId }
         fun article(): Article? = chapter()?.articles?.getOrNull(articleIndex)
         fun flatIndex(): Int {
             var flat = 0
-            for (ch in TaxData.content.chapters) {
+            for (ch in LocalTaxDataSource.content.chapters) {
                 if (ch.id == chapterId) return flat + articleIndex
                 flat += ch.articles.size
             }
