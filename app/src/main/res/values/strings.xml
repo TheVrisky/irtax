@@ -25,6 +25,62 @@
     <string name="last_read">آخرین مطالعه</string>
     <string name="never_read">هنوز مطالعه‌ای ثبت نشده</string>
 
+    <!-- Online services (فاز ۲-ب) -->
+    <string name="online_section_title">سرویس‌های آنلاین</string>
+    <string name="online_exams_title">آزمون‌های آنلاین</string>
+    <string name="online_exams_desc">آزمون‌دهی با ثبت نتیجه روی سرور</string>
+    <string name="online_support_title">پشتیبانی آنلاین</string>
+    <string name="online_support_desc">گفتگوی مستقیم با تیم پشتیبانی</string>
+
+    <!-- Account & Login -->
+    <string name="account_title">حساب کاربری</string>
+    <string name="account_not_logged">برای آزمون‌های آنلاین و پشتیبانی، وارد حسابت شو.</string>
+    <string name="account_logged_in_as">وارد شده با: %s</string>
+    <string name="account_logged_generic">وارد شده‌ای</string>
+    <string name="account_login">ورود به حساب</string>
+    <string name="account_logout">خروج از حساب</string>
+    <string name="account_logged_out">از حسابت خارج شدی</string>
+    <string name="login_title">ورود به ایرتکس</string>
+    <string name="login_subtitle">با حساب سامانه وارد شو تا آزمون‌های آنلاین و پشتیبانی فعال شوند.</string>
+    <string name="login_email">ایمیل</string>
+    <string name="login_password">رمز عبور</string>
+    <string name="login_submit">ورود</string>
+    <string name="login_loading">در حال ورود…</string>
+    <string name="login_success_msg">ورود موفق بود</string>
+    <string name="login_field_error">ایمیل و رمز عبور را کامل وارد کن.</string>
+    <string name="session_expired">نشست منقضی شده است؛ لطفاً دوباره وارد شو.</string>
+    <string name="login_required_body">برای استفاده از این بخش ابتدا وارد حسابت شو.</string>
+    <string name="go_login">ورود</string>
+
+    <!-- Exams -->
+    <string name="exams_title">آزمون‌های آنلاین</string>
+    <string name="exams_question_count">%s سؤال</string>
+    <string name="exams_duration">%s دقیقه</string>
+    <string name="exams_empty">هنوز آزمونی منتشر نشده است.</string>
+    <string name="exam_submit">ثبت پاسخ‌ها</string>
+    <string name="exam_submitting">در حال ثبت…</string>
+    <string name="exam_unanswered">اول به همه‌ی سؤالات پاسخ بده.</string>
+    <string name="exam_result_title">نتیجه آزمون</string>
+    <string name="exam_result_body">نمره: %1$s • %2$s پاسخ درست از %3$s</string>
+    <string name="exam_back_to_list">بازگشت به لیست</string>
+
+    <!-- Support -->
+    <string name="support_title">پشتیبانی آنلاین</string>
+    <string name="support_new_topic">موضوع جدید</string>
+    <string name="support_empty">هنوز گفتگویی نداری؛ با «موضوع جدید» شروع کن.</string>
+    <string name="support_subject">موضوع</string>
+    <string name="support_first_message">پیام اول</string>
+    <string name="support_create">ایجاد گفتگو</string>
+    <string name="support_field_error">موضوع و پیام اول را کامل وارد کن.</string>
+    <string name="support_status_open">باز</string>
+    <string name="support_status_closed">بسته</string>
+    <string name="conversation_title_default">گفتگو</string>
+    <string name="conversation_hint">پیام خود را بنویس…</string>
+    <string name="conversation_send">ارسال</string>
+    <string name="message_from_user">شما</string>
+    <string name="message_from_admin">پشتیبانی</string>
+    <string name="cancel">انصراف</string>
+
     <!-- Bank -->
     <string name="bank_title">بانک سوالات</string>
     <string name="bank_subtitle">فصل‌ها و مواد قانون پایانه فروشگاهی</string>
@@ -68,7 +124,7 @@
     <string name="settings_reset_done">تنظیمات بازنشانی شد</string>
 
     <!-- Reader -->
-    <string name="reader_progress">%s از %s</string>
+    <string name="reader_progress" formatted="false">%s از %s</string>
     <string name="reader_prev">قبلی</string>
     <string name="reader_next">بعدی</string>
     <string name="reader_bookmark">نشان‌گذاری</string>
