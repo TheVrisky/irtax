@@ -20,7 +20,8 @@ class ApiClient private constructor(context: Context) {
 
     val tokenStore = TokenStore(context)
 
-    /** UI این callback را به navigate-to-login وصل می‌کند */
+    /** UI این callback را به navigate-to-login وصل می‌کند (از ترد شبکه خوانده می‌شود، پس volatile) */
+    @Volatile
     var onUnauthorized: () -> Unit = {}
 
     val api: ApiService by lazy { buildRetrofit(context).create(ApiService::class.java) }
@@ -71,7 +72,7 @@ class ApiClient private constructor(context: Context) {
 
     /**
      * بدنه خطای HTTP را به پاکت استاندارد تبدیل می‌کند.
-     * نکته: با TypeToken نوع کامل generic را به Gson می‌دهیم (Class با star projection خطای نوع می‌دهد).
+ * نکته: با TypeToken نوع کامل generic را به Gson می‌دهیم (Class با star projection خطای نوع می‌دهد).
      */
     private fun parseErrorBody(e: HttpException): ApiEnvelope<Unit?>? {
         val raw = e.response()?.errorBody()?.string() ?: return null
