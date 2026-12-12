@@ -1,13 +1,17 @@
 package tax.app.mehdighobadi.ui.main
 
+import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import tax.app.mehdighobadi.R
+import tax.app.mehdighobadi.data.remote.ApiClient
 import tax.app.mehdighobadi.databinding.ActivityMainBinding
 import tax.app.mehdighobadi.theme.ThemeManager
+import tax.app.mehdighobadi.ui.auth.LoginActivity
 import tax.app.mehdighobadi.ui.bank.BankFragment
 import tax.app.mehdighobadi.ui.favorites.FavoritesFragment
 import tax.app.mehdighobadi.ui.home.HomeFragment
@@ -45,6 +49,16 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_settings -> { switchTo(SettingsFragment()); true }
                 else -> false
             }
+        }
+
+        // فاز ۲-ب: هر پاسخ 401 (توکن منقضی) توکن را پاک می‌کند و کاربر به صفحه ورود می‌رود
+        val appContext = applicationContext
+        ApiClient.get(this).onUnauthorized = {
+            Toast.makeText(appContext, R.string.session_expired, Toast.LENGTH_LONG).show()
+            appContext.startActivity(
+                Intent(appContext, LoginActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         }
     }
 

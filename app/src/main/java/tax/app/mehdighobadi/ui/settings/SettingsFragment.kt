@@ -1,27 +1,38 @@
 package tax.app.mehdighobadi.ui.settings
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButtonToggleGroup
+import kotlinx.coroutines.launch
 import tax.app.mehdighobadi.R
+import tax.app.mehdighobadi.data.remote.ApiClient
 import tax.app.mehdighobadi.databinding.FragmentSettingsBinding
 import tax.app.mehdighobadi.theme.Accent
 import tax.app.mehdighobadi.theme.DarkMode
 import tax.app.mehdighobadi.theme.ThemeManager
+import tax.app.mehdighobadi.ui.auth.LoginActivity
 import tax.app.mehdighobadi.ui.common.addPressScale
 import tax.app.mehdighobadi.ui.common.enterStaggered
 import tax.app.mehdighobadi.ui.common.toFaDigits
 
-/** تنظیمات: حالت نمایش، رنگ اصلی، اندازه فونت، کاهش انیمیشن، بازنشانی */
+/** تنظیمات: حساب کاربری، حالت نمایش، رنگ اصلی، اندازه فونت، کاهش انیمیشن، بازنشانی */
 class SettingsFragment : Fragment() {
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
     private val themeManager by lazy { ThemeManager(requireContext()) }
+
+    private val loginLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            refreshAccountUi()
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,14 +47,68 @@ class SettingsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val motion = themeManager.reduceMotion
 
-        binding.progressSection.enterStaggered(0, motion)
-        binding.readingSection.enterStaggered(1, motion)
+        binding.accountSection.enterStaggered(0, motion)
+        binding.progressSection.enterStaggered(1, motion)
+        binding.readingSection.enterStaggered(2, motion)
 
+        setupAccount()
         setupDarkMode()
         setupAccent()
         setupReading()
         setupReset()
     }
+
+    override fun onResume() {
+        super.onResume()
+        refreshAccountUi()
+    }
+
+    // ---------- حساب کاربری ----------
+
+    private fun setupAccount() {
+        refreshAccountUi()
+        binding.btnAccount.addPressScale(themeManager.reduceMotion)
+        binding.btnAccount.setOnClickListener {
+            if (ApiClient.get(requireContext()).tokenStore.isLoggedIn) logout() else openLogin()
+        }
+    }
+
+    private fun openLogin() {
+        loginLauncher.launch(Intent(requireContext(), LoginActivity::class.java))
+    }
+
+    private fun logout() {
+        val context = context ?: return
+        val client = ApiClient.get(context)
+        val appContext = context.applicationContext
+        binding.btnAccount.isEnabled = false
+        lifecycleScope.launch {
+            client.call { client.api.logout() }
+            client.tokenStore.clear()
+            if (_binding != null) {
+                binding.btnAccount.isEnabled = true
+                refreshAccountUi()
+            }
+            Toast.makeText(appContext, R.string.account_logged_out, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun refreshAccountUi() {
+        val context = context ?: return
+        val store = ApiClient.get(context).tokenStore
+        if (store.isLoggedIn) {
+            val name = store.userName
+            binding.tvAccountStatus.text =
+                if (name.isNullOrBlank()) getString(R.string.account_logged_generic)
+                else getString(R.string.account_logged_in_as, name)
+            binding.btnAccount.text = getString(R.string.account_logout)
+        } else {
+            binding.tvAccountStatus.text = getString(R.string.account_not_logged)
+            binding.btnAccount.text = getString(R.string.account_login)
+        }
+    }
+
+    // ---------- ظاهر ----------
 
     private fun setupDarkMode() {
         val checkedId = when (themeManager.darkMode) {
@@ -96,6 +161,8 @@ class SettingsFragment : Fragment() {
             else R.drawable.bg_accent_swatch
         )
     }
+
+    // ---------- مطالعه ----------
 
     private fun setupReading() {
         binding.sliderFont.value = themeManager.fontSize.toFloat()

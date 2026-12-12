@@ -333,6 +333,109 @@
 
         </LinearLayout>
 
+        <!-- سرویس‌های آنلاین (فاز ۲-ب): آزمون‌ها و پشتیبانی -->
+        <TextView
+            style="@style/Text.irtax.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2xl"
+            android:text="@string/online_section_title"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/online_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/card_exams"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_circle_primary">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_exam"
+                        app:tint="@color/on_primary" />
+
+                </FrameLayout>
+
+                <TextView
+                    style="@style/Text.irtax.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/online_exams_title"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Text.irtax.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/online_exams_desc" />
+
+            </LinearLayout>
+
+            <Space android:layout_width="12dp" android:layout_height="1dp" />
+
+            <LinearLayout
+                android:id="@+id/card_support"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_glass_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_lg">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_circle_success">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chat"
+                        app:tint="@color/on_primary" />
+
+                </FrameLayout>
+
+                <TextView
+                    style="@style/Text.irtax.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_lg"
+                    android:text="@string/online_support_title"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/Text.irtax.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/online_support_desc" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
         <!-- دسترسی سریع -->
         <TextView
             style="@style/Text.irtax.Title"

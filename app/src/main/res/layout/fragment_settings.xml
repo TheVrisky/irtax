@@ -23,12 +23,49 @@
             android:layout_height="wrap_content"
             android:text="@string/settings_title" />
 
+        <!-- ===== حساب کاربری (فاز ۲-ب) ===== -->
+        <LinearLayout
+            android:id="@+id/account_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/space_xl">
+
+            <TextView
+                style="@style/Text.irtax.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/account_title"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tv_account_status"
+                style="@style/Text.irtax.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:textColor="@color/text_secondary"
+                tools:text="وارد شده با: مهدی" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_account"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/space_lg"
+                android:fontFamily="@font/vazirmatn_semibold"
+                android:text="@string/account_login"
+                app:cornerRadius="@dimen/radius_pill" />
+
+        </LinearLayout>
+
         <!-- ===== ظاهر ===== -->
         <LinearLayout
             android:id="@+id/progress_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_lg"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
             android:padding="@dimen/space_xl">
