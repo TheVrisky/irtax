@@ -13,6 +13,10 @@ android {
         targetSdk = 34
         versionCode = 2
         versionName = "2.0.0"
+
+        // فاز ۲-ب-نهایی: آدرس پایه API از BuildConfig خوانده می‌شود؛
+        // برای Staging فقط همین مقدار عوض می‌شود، نه کد
+        buildConfigField("String", "API_BASE_URL", "\"https://mytx.ir/api/v1/\"")
     }
 
     buildTypes {
@@ -22,7 +26,10 @@ android {
         }
     }
 
-    buildFeatures { viewBinding = true }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -50,8 +57,13 @@ dependencies {
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp3:logging-interceptor:4.12.0")
     implementation("androidx.security:security-crypto:1.1.0-alpha06") // EncryptedSharedPreferences
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+
+    // ---------- فاز ۴ (از پیش اضافه شد تا Sync قوانین بدون تغییر وابستگی‌ها شروع شود) ----------
+    // Room برای کش محلی قوانین
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
 }
