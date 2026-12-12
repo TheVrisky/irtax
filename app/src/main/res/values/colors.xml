@@ -4,48 +4,48 @@
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 
-    <!-- ===== Light palette (soft gray-blue + indigo accent) ===== -->
+    <!-- ===== Light palette (فاز ۲-ث: سورمه‌ای + طلایی — هم‌خانواده لوگو) ===== -->
     <color name="background">#F2F5FA</color>
     <color name="bg_gradient_start">#F0F3FA</color>
-    <color name="bg_gradient_end">#E6EDF8</color>
+    <color name="bg_gradient_end">#E7EDF7</color>
 
     <color name="surface_glass">#C9FFFFFF</color>
     <color name="surface_glass_strong">#E6FFFFFF</color>
     <color name="surface_solid">#FFFFFF</color>
     <color name="surface_tinted">#F0F3FB</color>
 
-    <color name="text_primary">#1B1F2E</color>
-    <color name="text_secondary">#5B6273</color>
-    <color name="text_tertiary">#9AA0B2</color>
+    <color name="text_primary">#1B2537</color>
+    <color name="text_secondary">#5A6479</color>
+    <color name="text_tertiary">#98A1B3</color>
     <color name="outline">#DFE5F0</color>
     <color name="outline_strong">#CBD3E2</color>
 
-    <!-- ===== Primary accent (indigo / نیلی) ===== -->
-    <color name="primary">#5B67F1</color>
-    <color name="primary_deep">#4650D8</color>
-    <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#E4E7FE</color>
-    <color name="on_primary_container">#2B33A8</color>
-    <color name="primary_soft_alpha">#1A5B67F1</color>
+    <!-- ===== Primary accent (طلایی لوگو — نقاط تأکیدی) ===== -->
+    <color name="primary">#C9A24B</color>
+    <color name="primary_deep">#A9853B</color>
+    <color name="on_primary">#1B2A44</color>
+    <color name="primary_container">#F4E9D2</color>
+    <color name="on_primary_container">#6E5518</color>
+    <color name="primary_soft_alpha">#1AC9A24B</color>
 
-    <!-- ===== Secondary accent (teal) ===== -->
-    <color name="secondary">#14B8A6</color>
-    <color name="secondary_container">#D3F5EF</color>
-    <color name="on_secondary_container">#0B6E62</color>
+    <!-- ===== Secondary accent (سورمه‌ای لوگو — بدنه تم) ===== -->
+    <color name="secondary">#2E5590</color>
+    <color name="secondary_container">#DCE4F4</color>
+    <color name="on_secondary_container">#16305A</color>
 
-    <!-- ===== Hero gradient ===== -->
-    <color name="hero_gradient_start">#5B67F1</color>
-    <color name="hero_gradient_end">#7C8CF8</color>
+    <!-- ===== Hero gradient (سورمه‌ای) ===== -->
+    <color name="hero_gradient_start">#1B3A6B</color>
+    <color name="hero_gradient_end">#2E5590</color>
 
     <!-- ===== Semantic ===== -->
     <color name="success">#1FA97A</color>
     <color name="success_container">#D8F4E8</color>
     <color name="danger">#E5484D</color>
     <color name="danger_container">#FCE4E5</color>
-    <color name="warning">#F0A01F</color>
+    <color name="warning">#C9821F</color>
     <color name="warning_container">#FDEFD9</color>
 
-    <!-- ===== Alternative accents ===== -->
+    <!-- ===== Alternative accents (گزینه‌های انتخابی تنظیمات) ===== -->
     <color name="primary_teal">#10A99F</color>
     <color name="primary_teal_container">#D3F5F0</color>
     <color name="primary_violet">#8B5CF6</color>
@@ -53,8 +53,8 @@
 
     <!-- ===== Nav bar glass ===== -->
     <color name="nav_glass">#D9FFFFFF</color>
-    <color name="nav_indicator">#E4E7FE</color>
+    <color name="nav_indicator">#F1E6C8</color>
 
-    <!-- ===== Launcher ===== -->
-    <color name="launcher_background">#5B67F1</color>
+    <!-- ===== Launcher (سورمه‌ای لوگو) ===== -->
+    <color name="launcher_background">#1B3A6B</color>
 </resources>
