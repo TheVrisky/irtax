@@ -17,10 +17,12 @@ import tax.app.mehdighobadi.ui.common.addPressScale
 import tax.app.mehdighobadi.ui.common.animateCounter
 import tax.app.mehdighobadi.ui.common.enterStaggered
 import tax.app.mehdighobadi.ui.common.toFaDigits
+import tax.app.mehdighobadi.ui.exams.ExamsActivity
 import tax.app.mehdighobadi.ui.main.MainActivity
 import tax.app.mehdighobadi.ui.reader.ReaderActivity
+import tax.app.mehdighobadi.ui.support.SupportActivity
 
-/** صفحه‌ی اصلی: هدر مینیمال + کارت Hero + آمار شیشه‌ای + پیشنهاد هوشمند + دسترسی سریع */
+/** صفحه‌ی اصلی: هدر مینیمال + کارت Hero + آمار شیشه‌ای + پیشنهاد هوشمند + سرویس‌های آنلاین + دسترسی سریع */
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
@@ -52,9 +54,20 @@ class HomeFragment : Fragment() {
         binding.heroCard.addPressScale(motion)
         binding.suggestionCard.addPressScale(motion)
 
+        // سرویس‌های آنلاین (فاز ۲-ب): آزمون‌ها و پشتیبانی روی سرور — قوانین همچنان آفلاین
+        binding.cardExams.setOnClickListener {
+            startActivity(ExamsActivity.intent(requireContext()))
+        }
+        binding.cardSupport.setOnClickListener {
+            startActivity(SupportActivity.intent(requireContext()))
+        }
+        binding.cardExams.addPressScale(motion)
+        binding.cardSupport.addPressScale(motion)
+
         binding.header.enterStaggered(0, motion)
         binding.heroCard.enterStaggered(1, motion)
         binding.suggestionCard.enterStaggered(2, motion)
+        binding.onlineSection.enterStaggered(3, motion)
     }
 
     override fun onResume() {
