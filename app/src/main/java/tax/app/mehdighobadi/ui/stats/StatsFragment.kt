@@ -7,8 +7,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
-import tax.app.mehdighobadi.data.TaxData
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentStatsBinding
 import tax.app.mehdighobadi.databinding.ItemChapterProgressBinding
 import tax.app.mehdighobadi.theme.ThemeManager
@@ -22,6 +23,7 @@ class StatsFragment : Fragment() {
     private var _binding: FragmentStatsBinding? = null
     private val binding get() = _binding!!
     private val repo by lazy { AppRepository.get(requireContext()) }
+    private val tax by lazy { TaxRepository.get(requireContext()) } // فاز ۲-ب-نهایی: منبع قوانین از Repository
     private val themeManager by lazy { ThemeManager(requireContext()) }
 
     override fun onCreateView(
@@ -47,7 +49,7 @@ class StatsFragment : Fragment() {
         binding.progressCard.enterStaggered(0, motion)
 
         binding.rvChapterProgress.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvChapterProgress.adapter = ChapterProgressAdapter(repo, themeManager)
+        binding.rvChapterProgress.adapter = ChapterProgressAdapter(repo, tax, themeManager)
         binding.rvChapterProgress.enterStaggered(2, motion)
     }
 
@@ -65,7 +67,7 @@ class StatsFragment : Fragment() {
         binding.tvOverallPercent.text = "${(progress * 100).toInt().toFaDigits()}٪"
         binding.progressOverall.setProgressCompat((progress * 100).toInt(), true)
         binding.tvOverallDetail.text = getString(
-            tax.app.mehdighobadi.R.string.chapter_progress,
+            R.string.chapter_progress,
             read.toFaDigits(), total.toFaDigits()
         )
         (binding.rvChapterProgress.adapter as? ChapterProgressAdapter)?.notifyDataSetChanged()
@@ -81,10 +83,11 @@ class StatsFragment : Fragment() {
 
 class ChapterProgressAdapter(
     private val repo: AppRepository,
+    private val tax: TaxRepository,
     private val themeManager: ThemeManager
 ) : RecyclerView.Adapter<ChapterProgressAdapter.Holder>() {
 
-    private val chapters = TaxData.content.chapters
+    private val chapters = tax.chapters
 
     class Holder(val binding: ItemChapterProgressBinding) : RecyclerView.ViewHolder(binding.root)
 

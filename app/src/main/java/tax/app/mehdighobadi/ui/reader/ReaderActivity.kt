@@ -6,7 +6,6 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -14,7 +13,8 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
-import tax.app.mehdighobadi.data.TaxData
+import tax.app.mehdighobadi.data.Article
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.ActivityReaderBinding
 import tax.app.mehdighobadi.theme.ThemeManager
 import tax.app.mehdighobadi.ui.common.addPressScale
@@ -29,9 +29,10 @@ class ReaderActivity : AppCompatActivity() {
     private lateinit var binding: ActivityReaderBinding
     private lateinit var themeManager: ThemeManager
     private lateinit var repo: AppRepository
+    private val tax by lazy { TaxRepository.get(this) } // فاز ۲-ب-نهایی: منبع قوانین از Repository
 
     private var chapterId: String = ""
-    private var articles: List<tax.app.mehdighobadi.data.Article> = emptyList()
+    private var articles: List<Article> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         themeManager = ThemeManager(this)
@@ -50,7 +51,7 @@ class ReaderActivity : AppCompatActivity() {
 
         chapterId = intent.getStringExtra(EXTRA_CHAPTER_ID) ?: ""
         val startIndex = intent.getIntExtra(EXTRA_ARTICLE_INDEX, 0)
-        val chapter = TaxData.content.chapters.find { it.id == chapterId }
+        val chapter = tax.findChapter(chapterId)
         if (chapter == null) { finish(); return }
         articles = chapter.articles
 
@@ -144,7 +145,7 @@ class ReaderActivity : AppCompatActivity() {
 class ArticlePagerAdapter(
     activity: FragmentActivity,
     private val chapterId: String,
-    private val articles: List<tax.app.mehdighobadi.data.Article>
+    private val articles: List<Article>
 ) : FragmentStateAdapter(activity) {
 
     override fun getItemCount(): Int = articles.size

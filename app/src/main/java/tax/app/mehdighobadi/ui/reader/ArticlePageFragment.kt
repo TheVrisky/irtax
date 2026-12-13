@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.Article
-import tax.app.mehdighobadi.data.TaxData
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentArticlePageBinding
 import tax.app.mehdighobadi.theme.ThemeManager
 import tax.app.mehdighobadi.ui.common.enterStaggered
@@ -42,7 +42,8 @@ class ArticlePageFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val chapter = TaxData.content.chapters.find { it.id == chapterId } ?: return
+        // فاز ۲-ب-نهایی: منبع قوانین از Repository (نه مستقیم از TaxData)
+        val chapter = TaxRepository.get(requireContext()).findChapter(chapterId) ?: return
         val article = chapter.articles.getOrNull(articleIndex) ?: return
         val themeManager = ThemeManager(requireContext())
         val motion = themeManager.reduceMotion

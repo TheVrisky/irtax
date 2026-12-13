@@ -9,6 +9,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.HttpException
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import tax.app.mehdighobadi.BuildConfig
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
@@ -42,7 +43,7 @@ class ApiClient private constructor(context: Context) {
             .build()
 
         return Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(BuildConfig.API_BASE_URL) // فاز ۲-ب-نهایی: از BuildConfig، نه هاردکد
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
@@ -87,11 +88,14 @@ class ApiClient private constructor(context: Context) {
     companion object {
 
         /**
-         * آدرس پایه API — دامنه نهایی پروژه.
-         * فاز ۲: پس از صدور SSL روی mytx.ir همین آدرس تست می‌شود.
-         * (در فاز بعد به BuildConfig.API_BASE_URL مهاجرت می‌کند تا Staging جدا باشد)
+         * آدرس پایه API از BuildConfig می‌آید (فاز ۲-ب-نهایی).
+         * برای Staging فقط buildConfigField در build.gradle.kts عوض می‌شود، نه کد.
          */
-        const val BASE_URL = "https://mytx.ir/api/v1/"
+        @Deprecated(
+            "از BuildConfig.API_BASE_URL استفاده کنید",
+            ReplaceWith("BuildConfig.API_BASE_URL")
+        )
+        val BASE_URL = BuildConfig.API_BASE_URL
 
         @Volatile
         private var instance: ApiClient? = null
