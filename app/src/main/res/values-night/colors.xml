@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ===== Dark palette ===== -->
+    <!-- ===== Dark palette (فاز ۲-ث: سورمه‌ای تیره + طلایی روشن) ===== -->
     <color name="background">#10131F</color>
     <color name="bg_gradient_start">#0E111B</color>
-    <color name="bg_gradient_end">#151B2C</color>
+    <color name="bg_gradient_end">#141B2E</color>
 
     <color name="surface_glass">#B31D2233</color>
     <color name="surface_glass_strong">#CC1E2438</color>
@@ -16,19 +16,19 @@
     <color name="outline">#28304A</color>
     <color name="outline_strong">#38415E</color>
 
-    <color name="primary">#8A93FF</color>
-    <color name="primary_deep">#5B67F1</color>
-    <color name="on_primary">#10131F</color>
-    <color name="primary_container">#2A2F55</color>
-    <color name="on_primary_container">#C4C9FF</color>
-    <color name="primary_soft_alpha">#338A93FF</color>
+    <color name="primary">#E0BC6A</color>
+    <color name="primary_deep">#C9A24B</color>
+    <color name="on_primary">#1A2440</color>
+    <color name="primary_container">#3D3320</color>
+    <color name="on_primary_container">#F0DCAC</color>
+    <color name="primary_soft_alpha">#33E0BC6A</color>
 
-    <color name="secondary">#2FD4C2</color>
-    <color name="secondary_container">#1C3A3D</color>
-    <color name="on_secondary_container">#9BF0E6</color>
+    <color name="secondary">#9DB8E8</color>
+    <color name="secondary_container">#24354F</color>
+    <color name="on_secondary_container">#C7D8F2</color>
 
-    <color name="hero_gradient_start">#3A42B8</color>
-    <color name="hero_gradient_end">#5A3FC0</color>
+    <color name="hero_gradient_start">#16294B</color>
+    <color name="hero_gradient_end">#1F3A66</color>
 
     <color name="success">#3BD49B</color>
     <color name="success_container">#1B3A2E</color>
@@ -43,7 +43,7 @@
     <color name="primary_violet_container">#332A54</color>
 
     <color name="nav_glass">#CC1A1F33</color>
-    <color name="nav_indicator">#2A2F55</color>
+    <color name="nav_indicator">#3D3320</color>
 
-    <color name="launcher_background">#5B67F1</color>
+    <color name="launcher_background">#1B3A6B</color>
 </resources>
