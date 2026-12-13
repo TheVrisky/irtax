@@ -1,6 +1,9 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    // فاز ۴: پردازش‌گر annotation پکیج Room — با Kotlin 1.9.20 سازگار است.
+    // (مهاجرت بعدی به KSP فقط تعویض همین پلاگین + room-compiler به configuration مربوطه است)
+    id("kotlin-kapt")
 }
 
 android {
@@ -62,8 +65,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
 
-    // ---------- فاز ۴ (از پیش اضافه شد تا Sync قوانین بدون تغییر وابستگی‌ها شروع شود) ----------
-    // Room برای کش محلی قوانین (annotation processor/KSP در شروع فاز ۴ اضافه می‌شود)
+    // ---------- فاز ۴: کش محلی قوانین (Room) ----------
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
 }
