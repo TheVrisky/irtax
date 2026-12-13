@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
 import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentStatsBinding
@@ -66,7 +67,7 @@ class StatsFragment : Fragment() {
         binding.tvOverallPercent.text = "${(progress * 100).toInt().toFaDigits()}٪"
         binding.progressOverall.setProgressCompat((progress * 100).toInt(), true)
         binding.tvOverallDetail.text = getString(
-            tax.app.mehdighobadi.R.string.chapter_progress,
+            R.string.chapter_progress,
             read.toFaDigits(), total.toFaDigits()
         )
         (binding.rvChapterProgress.adapter as? ChapterProgressAdapter)?.notifyDataSetChanged()
