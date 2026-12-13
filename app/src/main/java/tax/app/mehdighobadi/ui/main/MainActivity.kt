@@ -52,12 +52,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         // فاز ۲-ب: هر پاسخ 401 (توکن منقضی) توکن را پاک می‌کند و کاربر به صفحه ورود می‌رود
+        // نکته: interceptor این callback را فقط یک‌بار در هر نشست و روی Main Thread صدا می‌زند
         val appContext = applicationContext
         ApiClient.get(this).onUnauthorized = {
             Toast.makeText(appContext, R.string.session_expired, Toast.LENGTH_LONG).show()
             appContext.startActivity(
                 Intent(appContext, LoginActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             )
         }
     }
