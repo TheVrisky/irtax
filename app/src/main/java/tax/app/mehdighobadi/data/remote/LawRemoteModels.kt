@@ -9,9 +9,12 @@ import tax.app.mehdighobadi.data.TaxContent
 /**
  * ═══ مدل‌های شبکهٔ قوانین (فاز ۴-ب) ═══
  *
- * دقیقاً مطابق خروجی GET /api/v1/laws سرور (پاکت ApiEnvelope + data.chapters/version).
- * فیلدها nullable تا payload ناقص سرور هرگز Gson را نشکند؛ فیلدهای بی‌ارزش
- * در مپرهای پایین به‌دست رسته دور ریخته می‌شوند.
+ * دقیقاً مطابق خروجی GET /api/v1/laws سرور — پاکت ApiEnvelope با
+ * data.chapters[] / data.version. نام فیلدها همان camelCase خروجی
+ * V1Controller.php است تا Gson بدون هیچ تنظیم اضافه بخواند.
+ *
+ * فیلدها nullable تا payload ناقص سرور هرگز Gson را نشکند؛ فیلدهای
+ * بی‌ارزش در مپرهای پایین به‌دست رسته دور ریخته می‌شوند.
  */
 
 data class LawsPayload(

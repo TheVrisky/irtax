@@ -49,7 +49,9 @@ object RemoteTaxDataSource {
                 val payload = result.data
                 when {
                     payload == null -> LawSyncOutcome.Invalid("پاسخ سرور خالی بود")
+
                     // فهرست خالی یعنی «هیچی منتشر نشده»؛ کش موجود را عمداً پاک نمی‌کنیم
+                    // تا یک اشتباه پنل ادمین، کل محتوای آفلاین کاربر را نابود نکند
                     payload.chapters.isEmpty() ->
                         LawSyncOutcome.Invalid("سرور فهرست خالی برگرداند؛ کش حفظ شد")
 
