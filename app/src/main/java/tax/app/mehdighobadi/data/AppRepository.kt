@@ -21,7 +21,9 @@ class AppRepository private constructor(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    private val tax: TaxDataSource = LocalTaxDataSource
+    // فاز ۴-ب: منبع فعال قوانین = TaxRepository (کش Room یا آفلاین) تا
+    // نشان‌ها/آمار روی همان محتوایی محاسبه شوند که UI نمایش می‌دهد
+    private val tax: TaxDataSource = TaxRepository.get(context.applicationContext)
 
     // ---------- نشان‌گذاری‌ها ----------
 
@@ -137,15 +139,18 @@ class AppRepository private constructor(context: Context) {
     private fun readSet(): Set<String> = prefs.getStringSet(KEY_READ, emptySet()) ?: emptySet()
 
     data class ArticleRef(val chapterId: String, val articleIndex: Int) {
+        // فاز ۴-ب: رزولوشن روی محتوای فعال (کش Room یا آفلاین) — نه فقط LocalTaxDataSource
+        private val chapters get() = TaxRepository.activeContent.chapters
+
         fun isValid(): Boolean {
-            val chapter = LocalTaxDataSource.content.chapters.find { it.id == chapterId } ?: return false
+            val chapter = chapters.find { it.id == chapterId } ?: return false
             return articleIndex in chapter.articles.indices
         }
-        fun chapter(): Chapter? = LocalTaxDataSource.content.chapters.find { it.id == chapterId }
+        fun chapter(): Chapter? = chapters.find { it.id == chapterId }
         fun article(): Article? = chapter()?.articles?.getOrNull(articleIndex)
         fun flatIndex(): Int {
             var flat = 0
-            for (ch in LocalTaxDataSource.content.chapters) {
+            for (ch in chapters) {
                 if (ch.id == chapterId) return flat + articleIndex
                 flat += ch.articles.size
             }
