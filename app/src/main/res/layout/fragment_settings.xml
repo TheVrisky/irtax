@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:text="@string/settings_title" />
 
-        <!-- ===== حساب کاربری (فاز ۲-ب) ===== -->
+        <!-- ===== مدیریت حساب کاربری (ورود / خروج) ===== -->
         <LinearLayout
             android:id="@+id/account_section"
             android:layout_width="match_parent"
@@ -33,19 +33,45 @@
             android:orientation="vertical"
             android:padding="@dimen/space_xl">
 
-            <TextView
-                style="@style/Text.irtax.Title"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/account_title"
-                android:textSize="15sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_circle_primary">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_person"
+                        app:tint="@color/black" />
+
+                </FrameLayout>
+
+                <TextView
+                    style="@style/Text.irtax.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_lg"
+                    android:layout_weight="1"
+                    android:text="@string/settings_account_title"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tv_account_status"
                 style="@style/Text.irtax.Caption"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginTop="@dimen/space_lg"
                 android:textColor="@color/text_secondary"
                 tools:text="وارد شده با: مهدی" />
 
@@ -56,256 +82,108 @@
                 android:layout_marginTop="@dimen/space_lg"
                 android:fontFamily="@font/vazirmatn_semibold"
                 android:text="@string/account_login"
+                android:textColor="@color/black"
+                app:backgroundTint="@color/primary"
                 app:cornerRadius="@dimen/radius_pill" />
 
         </LinearLayout>
 
-        <!-- ===== ظاهر ===== -->
+        <!-- ===== راهنمای برنامه ===== -->
         <LinearLayout
-            android:id="@+id/progress_section"
+            android:id="@+id/guide_section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_lg"
             android:background="@drawable/bg_glass_card"
-            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:padding="@dimen/space_xl">
 
-            <TextView
-                style="@style/Text.irtax.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_appearance"
-                android:textSize="15sp" />
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_circle_primary">
 
-            <TextView
-                style="@style/Text.irtax.Caption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_lg"
-                android:text="@string/settings_dark_mode"
-                android:textColor="@color/text_secondary" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_info"
+                    app:tint="@color/black" />
 
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/toggle_dark_mode"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_sm"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_mode_light"
-                    style="@style/Widget.irtax.Segmented"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="@string/dark_mode_light" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_mode_dark"
-                    style="@style/Widget.irtax.Segmented"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="@string/dark_mode_dark" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_mode_system"
-                    style="@style/Widget.irtax.Segmented"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="@string/dark_mode_system" />
-
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-            <TextView
-                style="@style/Text.irtax.Caption"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_xl"
-                android:text="@string/settings_accent"
-                android:textColor="@color/text_secondary" />
+            </FrameLayout>
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_md"
-                android:orientation="horizontal">
+                android:layout_marginStart="@dimen/space_lg"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <FrameLayout
-                    android:id="@+id/swatch_indigo"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp">
-
-                    <View
-                        android:id="@+id/swatch_indigo_inner"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_accent_swatch" />
-
-                    <View
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_swatch_indigo" />
-
-                </FrameLayout>
-
-                <FrameLayout
-                    android:id="@+id/swatch_teal"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="@dimen/space_lg">
-
-                    <View
-                        android:id="@+id/swatch_teal_inner"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_accent_swatch" />
-
-                    <View
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_swatch_teal" />
-
-                </FrameLayout>
-
-                <FrameLayout
-                    android:id="@+id/swatch_violet"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:layout_marginStart="@dimen/space_lg">
-
-                    <View
-                        android:id="@+id/swatch_violet_inner"
-                        android:layout_width="44dp"
-                        android:layout_height="44dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_accent_swatch" />
-
-                    <View
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_swatch_violet" />
-
-                </FrameLayout>
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- ===== مطالعه ===== -->
-        <LinearLayout
-            android:id="@+id/reading_section"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_lg"
-            android:background="@drawable/bg_glass_card"
-            android:orientation="vertical"
-            android:padding="@dimen/space_xl">
-
-            <TextView
-                style="@style/Text.irtax.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/settings_reading"
-                android:textSize="15sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_lg"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                <TextView
+                    style="@style/Text.irtax.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_guide_title"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
 
                 <TextView
                     style="@style/Text.irtax.Caption"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/settings_font_size"
-                    android:textColor="@color/text_secondary" />
-
-                <TextView
-                    android:id="@+id/tv_font_value"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_container"
-                    android:fontFamily="@font/vazirmatn_semibold"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="4dp"
-                    android:textColor="@color/on_primary_container"
-                    android:textSize="13sp"
-                    tools:text="۱۶" />
+                    android:layout_marginTop="2dp"
+                    android:text="@string/settings_guide_desc" />
 
             </LinearLayout>
 
-            <com.google.android.material.slider.Slider
-                android:id="@+id/slider_font"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:stepSize="1"
-                android:valueFrom="13"
-                android:valueTo="22"
-                app:labelBehavior="gone" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_md"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/Text.irtax.Caption"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/settings_reduce_motion"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="14sp" />
-
-                    <TextView
-                        style="@style/Text.irtax.Caption"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/settings_reduce_motion_desc" />
-
-                </LinearLayout>
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/switch_reduce_motion"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="48dp"
-                    android:minHeight="48dp" />
-
-            </LinearLayout>
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="@color/text_tertiary" />
 
         </LinearLayout>
 
-        <!-- بازنشانی -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_reset"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_xl"
-            android:fontFamily="@font/vazirmatn_semibold"
-            android:text="@string/settings_reset"
-            android:textColor="@color/danger" />
+        <!-- ===== فوتر: سازنده + نسخه ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_2xl"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/vazirmatn_medium"
+                android:text="@string/footer_creator"
+                android:textColor="@color/text_tertiary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_footer_channel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/vazirmatn_semibold"
+                android:text="@string/footer_telegram_channel"
+                android:textColor="@color/primary"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tv_footer_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:fontFamily="@font/vazirmatn"
+                android:textColor="@color/text_tertiary"
+                android:textSize="12sp"
+                tools:text="نسخهٔ برنامه: ۲٫۰٫۰" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

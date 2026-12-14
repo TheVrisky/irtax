@@ -3,9 +3,10 @@
     <string name="app_name">ایرتکس</string>
     <string name="home_tab">خانه</string>
     <string name="bank_tab">بانک سوالات</string>
-    <string name="favorites_tab">نشان‌شده‌ها</string>
-    <string name="stats_tab">آمار و پیشرفت</string>
+    <string name="exams_tab">آزمون آنلاین</string>
+    <string name="support_tab">پشتیبانی</string>
     <string name="settings_tab">تنظیمات</string>
+    <string name="home_app_title" translatable="false">Tax Knowledge</string>
 
     <!-- Home -->
     <string name="home_greeting">ادامه‌ی یادگیری</string>
@@ -105,8 +106,21 @@
     <string name="stats_activity">فعالیت اخیر</string>
     <string name="stats_empty_body">با مطالعه‌ی مواد، پیشرفت تو اینجا به‌صورت زنده ثبت می‌شود.</string>
 
-    <!-- Settings -->
+    <!-- Settings (بازطراحی: فقط مدیریت حساب + راهنما + فوتر) -->
     <string name="settings_title">تنظیمات</string>
+    <string name="settings_account_title">مدیریت حساب کاربری</string>
+    <string name="settings_guide_title">راهنمای برنامه</string>
+    <string name="settings_guide_desc">آموزش کار با بخش‌های سامانه</string>
+    <string name="guide_body">
+        خانه: در کارت اصلی می‌توانید مطالعه را ادامه دهید یا آزمون را شروع کنید؛ سه کارت آماری نیز وضعیت مطالعه، مواد خوانده‌شده و نشان‌شده‌ها را نشان می‌دهد.\n\n
+        بانک سوالات: فهرست فصل‌ها و مواد قانونی؛ با جستجو می‌توانید به‌سرعت به مادهٔ موردنظر برسید و با نشان‌گذاری، مواد مهم را ذخیره کنید.\n\n
+        آزمون آنلاین: آزمون‌های سرور را ببینید و پاسخ‌ها با ثبت نتیجه در حسابتان ذخیره می‌شود (نیاز به ورود).\n\n
+        پشتیبانی: گفتگوی مستقیم با تیم پشتیبانی؛ با «موضوع جدید» گفتگو را شروع کنید (نیاز به ورود).\n\n
+        همگام‌سازی: هنگام باز شدن برنامه، اگر اینترنت فعال باشد آخرین نسخهٔ قوانین به‌صورت خودکار دریافت و ذخیره می‌شود؛ بدون اینترنت هم نسخهٔ ذخیره‌شده در دسترس است.
+    </string>
+    <string name="footer_creator">ساخته‌شده توسط</string>
+    <string name="footer_telegram_channel" translatable="false">【آدرس کانال تلگرام سازنده】</string>
+    <string name="footer_version">نسخهٔ برنامه: %s</string>
     <string name="settings_appearance">ظاهر</string>
     <string name="settings_dark_mode">حالت نمایش</string>
     <string name="dark_mode_light">روشن</string>

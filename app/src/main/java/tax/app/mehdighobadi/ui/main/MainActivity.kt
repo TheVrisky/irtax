@@ -1,7 +1,6 @@
 package tax.app.mehdighobadi.ui.main
 
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -15,15 +14,15 @@ import tax.app.mehdighobadi.databinding.ActivityMainBinding
 import tax.app.mehdighobadi.theme.ThemeManager
 import tax.app.mehdighobadi.ui.auth.LoginActivity
 import tax.app.mehdighobadi.ui.bank.BankFragment
-import tax.app.mehdighobadi.ui.favorites.FavoritesFragment
+import tax.app.mehdighobadi.ui.exams.ExamsActivity
 import tax.app.mehdighobadi.ui.home.HomeFragment
 import tax.app.mehdighobadi.ui.settings.SettingsFragment
-import tax.app.mehdighobadi.ui.stats.StatsFragment
+import tax.app.mehdighobadi.ui.support.SupportActivity
 import kotlinx.coroutines.launch
 
 /**
- * میزبان اصلی اپ: پنج تب (خانه، بانک سوالات، نشان‌شده‌ها، آمار، تنظیمات)
- * روی یک نوار پایین شناور و شیشه‌ای.
+ * میزبان اصلی اپ: پنج تب (خانه، بانک سوالات، آزمون آنلاین، پشتیبانی، تنظیمات)
+ * روی یک نوار پایین شناور و شیشه‌ای؛ آزمون و پشتیبانی به‌صورت اکتیویتی باز می‌شوند.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -47,8 +46,9 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> { switchTo(HomeFragment()); true }
                 R.id.nav_bank -> { switchTo(BankFragment()); true }
-                R.id.nav_favorites -> { switchTo(FavoritesFragment()); true }
-                R.id.nav_stats -> { switchTo(StatsFragment()); true }
+                // آزمون آنلاین و پشتیبانی: اکتیویتی مستقل — تب قبلی انتخاب‌شده می‌ماند
+                R.id.nav_exams -> { startActivity(ExamsActivity.intent(this)); false }
+                R.id.nav_support -> { startActivity(SupportActivity.intent(this)); false }
                 R.id.nav_settings -> { switchTo(SettingsFragment()); true }
                 else -> false
             }
@@ -79,12 +79,10 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.selectedItemId = itemId
     }
 
-    /** آیکون‌های نوار وضعیت با روشن/تاریکی هماهنگ شوند */
+    /** بک‌گراند همیشه سورمه‌ای است؛ آیکون‌های نوار وضعیت باید روشن باشند */
     private fun applyStatusBarContrast() {
-        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
         WindowCompat.getInsetsController(window, window.decorView)
-            .isAppearanceLightStatusBars = !isNight
+            .isAppearanceLightStatusBars = false
     }
 
     private fun switchTo(fragment: Fragment) {

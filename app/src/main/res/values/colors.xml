@@ -2,58 +2,62 @@
 <resources>
     <!-- ===== Base ===== -->
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
+    <color name="black">#141414</color>
 
-    <!-- ===== Light palette (فاز ۲-ث: سورمه‌ای + طلایی — هم‌خانواده لوگو) ===== -->
-    <color name="background">#F2F5FA</color>
-    <color name="bg_gradient_start">#F0F3FA</color>
-    <color name="bg_gradient_end">#E7EDF7</color>
+    <!-- ===== Light palette (بازطراحی: بک‌گراند کامل سورمه‌ای + طلایی) ===== -->
+    <color name="background">#14264D</color>
+    <color name="bg_gradient_start">#122150</color>
+    <color name="bg_gradient_end">#1B3563</color>
 
-    <color name="surface_glass">#C9FFFFFF</color>
-    <color name="surface_glass_strong">#E6FFFFFF</color>
-    <color name="surface_solid">#FFFFFF</color>
-    <color name="surface_tinted">#F0F3FB</color>
+    <color name="surface_glass">#CC24345A</color>
+    <color name="surface_glass_strong">#E62B3D66</color>
+    <color name="surface_solid">#22335B</color>
+    <color name="surface_tinted">#2B3D67</color>
 
-    <color name="text_primary">#1B2537</color>
-    <color name="text_secondary">#5A6479</color>
-    <color name="text_tertiary">#98A1B3</color>
-    <color name="outline">#DFE5F0</color>
-    <color name="outline_strong">#CBD3E2</color>
+    <color name="text_primary">#F2F6FF</color>
+    <color name="text_secondary">#BFCCE6</color>
+    <color name="text_tertiary">#8FA0C2</color>
+    <color name="outline">#35466F</color>
+    <color name="outline_strong">#4A5D8F</color>
 
-    <!-- ===== Primary accent (طلایی لوگو — نقاط تأکیدی) ===== -->
+    <!-- ===== Primary accent (طلایی — کلیدهای طلایی) ===== -->
     <color name="primary">#C9A24B</color>
     <color name="primary_deep">#A9853B</color>
-    <color name="on_primary">#1B2A44</color>
-    <color name="primary_container">#F4E9D2</color>
-    <color name="on_primary_container">#6E5518</color>
-    <color name="primary_soft_alpha">#1AC9A24B</color>
+    <color name="on_primary">#141414</color>
+    <color name="primary_container">#C9A24B</color>
+    <color name="on_primary_container">#F0DCAC</color>
+    <color name="primary_soft_alpha">#2EC9A24B</color>
 
-    <!-- ===== Secondary accent (سورمه‌ای لوگو — بدنه تم) ===== -->
-    <color name="secondary">#2E5590</color>
-    <color name="secondary_container">#DCE4F4</color>
-    <color name="on_secondary_container">#16305A</color>
+    <!-- ===== Secondary accent (سورمه‌ای روشن‌تر برای تمایز) ===== -->
+    <color name="secondary">#7FA4DE</color>
+    <color name="secondary_container">#24355C</color>
+    <color name="on_secondary_container">#C7D8F2</color>
 
-    <!-- ===== Hero gradient (سورمه‌ای) ===== -->
-    <color name="hero_gradient_start">#1B3A6B</color>
+    <!-- ===== Hero gradient (سورمه‌ای، کمی روشن‌تر از بک‌گراند) ===== -->
+    <color name="hero_gradient_start">#1E3E78</color>
     <color name="hero_gradient_end">#2E5590</color>
 
     <!-- ===== Semantic ===== -->
     <color name="success">#1FA97A</color>
-    <color name="success_container">#D8F4E8</color>
+    <color name="success_container">#1B3A2E</color>
     <color name="danger">#E5484D</color>
-    <color name="danger_container">#FCE4E5</color>
-    <color name="warning">#C9821F</color>
-    <color name="warning_container">#FDEFD9</color>
+    <color name="danger_container">#43232A</color>
+    <color name="warning">#E9C874</color>
+    <color name="warning_container">#40331B</color>
 
-    <!-- ===== Alternative accents (گزینه‌های انتخابی تنظیمات) ===== -->
+    <!-- نام برنامه در خانه: سبز + درخشش طلایی (انیمیشن در کد) -->
+    <color name="app_title_green">#35C46A</color>
+    <color name="app_title_gold">#FFD870</color>
+
+    <!-- ===== Alternative accents (بدون استفاده در تنظیمات — حفظ برای سازگاری) ===== -->
     <color name="primary_teal">#10A99F</color>
-    <color name="primary_teal_container">#D3F5F0</color>
+    <color name="primary_teal_container">#1C3A3D</color>
     <color name="primary_violet">#8B5CF6</color>
-    <color name="primary_violet_container">#ECE4FE</color>
+    <color name="primary_violet_container">#332A54</color>
 
     <!-- ===== Nav bar glass ===== -->
-    <color name="nav_glass">#D9FFFFFF</color>
-    <color name="nav_indicator">#F1E6C8</color>
+    <color name="nav_glass">#D9222F52</color>
+    <color name="nav_indicator">#4A3A1E</color>
 
     <!-- ===== Launcher (سورمه‌ای لوگو) ===== -->
     <color name="launcher_background">#1B3A6B</color>

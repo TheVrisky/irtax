@@ -1,15 +1,18 @@
 package tax.app.mehdighobadi.ui.home
 
+import android.animation.ValueAnimator
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
 import androidx.fragment.app.Fragment
-import com.google.android.material.chip.Chip
 import tax.app.mehdighobadi.R
 import tax.app.mehdighobadi.data.AppRepository
-import tax.app.mehdighobadi.data.Chapter
 import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentHomeBinding
 import tax.app.mehdighobadi.theme.ThemeManager
@@ -18,18 +21,23 @@ import tax.app.mehdighobadi.ui.common.animateCounter
 import tax.app.mehdighobadi.ui.common.enterStaggered
 import tax.app.mehdighobadi.ui.common.toFaDigits
 import tax.app.mehdighobadi.ui.exams.ExamsActivity
-import tax.app.mehdighobadi.ui.main.MainActivity
 import tax.app.mehdighobadi.ui.reader.ReaderActivity
 import tax.app.mehdighobadi.ui.support.SupportActivity
 
-/** صفحه‌ی اصلی: هدر مینیمال + کارت Hero + آمار شیشه‌ای + پیشنهاد هوشمند + سرویس‌های آنلاین + دسترسی سریع */
+/**
+ * صفحه‌ی اصلی بازطراحی‌شده:
+ * نام «Tax Knowledge» وسط بالا با درخشش طلایی چپ‌به‌راست،
+ * کارت Hero + آمار + سرویس‌های آنلاین (آزمون/پشتیبانی).
+ * بدون لوگوی چرخ‌دنده، بدون پیشنهاد هوشمند، بدون دسترسی سریع.
+ */
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val repo by lazy { AppRepository.get(requireContext()) }
-    private val tax by lazy { TaxRepository.get(requireContext()) } // فاز ۲-ب-نهایی: منبع قوانین از Repository
+    private val tax by lazy { TaxRepository.get(requireContext()) } // منبع قوانین از Repository
     private val themeManager by lazy { ThemeManager(requireContext()) }
+    private var shineAnimator: ValueAnimator? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,18 +52,12 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         val motion = themeManager.reduceMotion
 
-        // هدر مینیمال: فقط یک آیکون تنظیمات، بدون هیچ اطلاعات هویتی سازنده
-        binding.btnSettings.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_settings)
-        }
-        binding.btnSettings.addPressScale(motion)
+        startGoldShine()
 
         binding.btnHeroCta.setOnClickListener { openReader() }
-        binding.btnPractice.setOnClickListener { openSuggestion() }
         binding.heroCard.addPressScale(motion)
-        binding.suggestionCard.addPressScale(motion)
 
-        // سرویس‌های آنلاین (فاز ۲-ب): آزمون‌ها و پشتیبانی روی سرور — قوانین همچنان آفلاین
+        // سرویس‌های آنلاین: آزمون‌ها و پشتیبانی روی سرور
         binding.cardExams.setOnClickListener {
             startActivity(ExamsActivity.intent(requireContext()))
         }
@@ -67,8 +69,7 @@ class HomeFragment : Fragment() {
 
         binding.header.enterStaggered(0, motion)
         binding.heroCard.enterStaggered(1, motion)
-        binding.suggestionCard.enterStaggered(2, motion)
-        binding.onlineSection.enterStaggered(3, motion)
+        binding.onlineSection.enterStaggered(2, motion)
     }
 
     override fun onResume() {
@@ -77,7 +78,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun refresh() {
-        val chapters = tax.chapters
         val total = repo.totalArticles()
         val read = repo.readCount()
         val progress = repo.overallProgress()
@@ -102,35 +102,6 @@ class HomeFragment : Fragment() {
         }
         binding.tvHeroPercent.text = "${(progress * 100).toInt().toFaDigits()}٪"
         binding.heroProgress.setProgressCompat((progress * 100).toInt(), true)
-
-        // پیشنهاد هوشمند (لایه داده‌ی محلی، بدون سرویس آنلاین)
-        val suggestion = repo.smartSuggestion()
-        if (suggestion != null) {
-            val p = repo.chapterProgress(suggestion.id)
-            binding.tvSuggestionText.text =
-                getString(R.string.smart_suggestion_practice) +
-                    "\n${suggestion.title} (${(p * 100).toInt().toFaDigits()}٪)"
-            binding.btnPractice.visibility = View.VISIBLE
-        } else {
-            binding.tvSuggestionText.text = getString(R.string.smart_suggestion_done)
-            binding.btnPractice.visibility = View.GONE
-        }
-
-        buildChips(chapters)
-    }
-
-    private fun buildChips(chapters: List<Chapter>) {
-        binding.chipGroupChapters.removeAllViews()
-        chapters.forEachIndexed { i, chapter ->
-            val chip = Chip(requireContext()).apply {
-                text = "${chapter.title.substringBefore(" - ")} • " +
-                    chapter.articles.size.toFaDigits() + " " + getString(R.string.stat_articles)
-                isCheckable = false
-                setOnClickListener { openReader(chapter.id, 0) }
-            }
-            binding.chipGroupChapters.addView(chip)
-            chip.enterStaggered(i, themeManager.reduceMotion, 120L)
-        }
     }
 
     private fun openReader(chapterId: String? = null, index: Int = 0) {
@@ -140,13 +111,55 @@ class HomeFragment : Fragment() {
         startActivity(ReaderActivity.intent(requireContext(), targetChapter, targetIndex))
     }
 
-    private fun openSuggestion() {
-        val suggestion = repo.smartSuggestion() ?: tax.chapters.first()
-        startActivity(ReaderActivity.intent(requireContext(), suggestion.id, 0))
+    /**
+     * درخشش طلایی نام برنامه: نوار گرادیان طلایی هر چند ثانیه
+     * از چپ به راست روی حروف سبز حرکت می‌کند.
+     */
+    private fun startGoldShine() {
+        if (themeManager.reduceMotion) return // بدون انیمیشن: فقط متن سبز
+        val tv = binding.tvAppName
+        tv.post {
+            if (_binding == null) return@post
+            val w = tv.width.toFloat()
+            if (w <= 0f) return@post
+            val green = Color.parseColor("#35C46A")
+            val gold = Color.parseColor("#FFD870")
+            val band = w / 2.5f // عرض نوار درخشش
+
+            shineAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 4500 // هر ۴/۵ ثانیه یک بار
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = LinearInterpolator()
+                addUpdateListener { anim ->
+                    if (_binding == null) {
+                        anim.cancel()
+                        return@addUpdateListener
+                    }
+                    if (anim.animatedFraction <= 0.45f) {
+                        // حرکت نوار از بیرون لبه‌ی چپ تا بیرون لبه‌ی راست
+                        val p = anim.animatedFraction / 0.45f
+                        val x = -band + p * (w + 2 * band)
+                        tv.paint.shader = LinearGradient(
+                            x, 0f, x + band, 0f,
+                            intArrayOf(green, gold, gold, green),
+                            floatArrayOf(0f, 0.42f, 0.58f, 1f),
+                            Shader.TileMode.CLAMP
+                        )
+                        tv.invalidate()
+                    } else if (tv.paint.shader != null) {
+                        tv.paint.shader = null // بین درخشش‌ها: سبز خالص
+                        tv.invalidate()
+                    }
+                }
+            }
+            shineAnimator?.start()
+        }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
+        shineAnimator?.cancel()
+        shineAnimator = null
         _binding = null
     }
 }
