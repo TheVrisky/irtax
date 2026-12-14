@@ -58,7 +58,12 @@ interface ApiService {
     @POST("conversations/{id}/messages")
     suspend fun sendMessage(@Path("id") id: String, @Body body: SendMessageRequest): ApiEnvelope<ConversationMessage>
 
-    // ---------- قوانین (فاز ۴ — سمت سرور آماده شود فعال می‌کنیم) ----------
-    // @GET("laws")
-    // suspend fun laws(@Query("updated_since") updatedSince: String? = null): ApiEnvelope<Page<LawChapter>>
+    // ---------- قوانین (فاز ۴-ب — سمت سرور فعال شد) ----------
+    /**
+     * فهرست کامل فصل‌ها/مواد برای کش محلی Room.
+     * payload کوچک است و صفحه‌بندی ندارد؛ شکل LawsPayload دقیقاً مطابق سرور است
+     * (data.chapters → articles → sections/notes + data.version).
+     */
+    @GET("laws")
+    suspend fun laws(): ApiEnvelope<LawsPayload>
 }

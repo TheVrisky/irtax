@@ -7,7 +7,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import tax.app.mehdighobadi.R
+import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.data.remote.ApiClient
 import tax.app.mehdighobadi.databinding.ActivityMainBinding
 import tax.app.mehdighobadi.theme.ThemeManager
@@ -17,6 +19,7 @@ import tax.app.mehdighobadi.ui.favorites.FavoritesFragment
 import tax.app.mehdighobadi.ui.home.HomeFragment
 import tax.app.mehdighobadi.ui.settings.SettingsFragment
 import tax.app.mehdighobadi.ui.stats.StatsFragment
+import kotlinx.coroutines.launch
 
 /**
  * میزبان اصلی اپ: پنج تب (خانه، بانک سوالات، نشان‌شده‌ها، آمار، تنظیمات)
@@ -60,6 +63,15 @@ class MainActivity : AppCompatActivity() {
                 Intent(appContext, LoginActivity::class.java)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             )
+        }
+
+        // فاز ۴-ب: sync خودکار در باز شدن اپ
+        // اول کش Room در حافظه (UI بلافاصله داده دارد)، بعد اگر اینترنت بود
+        // نسخهٔ تازهٔ سرور گرفته و در Room ذخیره می‌شود. اگر شبکه قطع بود
+        // بی‌صدا روی کش/دادهٔ آفلاین می‌مانیم — بدون پیام خطا.
+        val taxRepo = TaxRepository.get(this)
+        lifecycleScope.launch {
+            runCatching { taxRepo.syncOnOpen() }
         }
     }
 
