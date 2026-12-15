@@ -83,3 +83,35 @@ data class ConversationMessage(
     val senderType: String?,   // "user" یا "admin"
     val createdAt: String?
 )
+
+// ---------- محاسبه‌گر مالیاتی (فاز ۵) ----------
+
+/**
+ * بدنه درخواست محاسبه مالیات — POST /api/v1/calculations
+ * type: نوع محاسبه ("salary" حقوق | "business" درآمد کسب‌وکار)
+ * amount: مبلغ ورودی به ریال | year: سال مالی مبنا (شمسی)
+ * نکته: مقادیر type با آماده شدن endpoint سرور مطابق قرارداد نهایی نهایی می‌شود.
+ */
+data class CalculationRequest(
+    val type: String,
+    val amount: Long,
+    val year: Int
+)
+
+/**
+ * خروجی محاسبه — همه مبالغ به ریال.
+ * exempt: بخش معاف از مالیات | taxable: درآمد مشمول | tax: مالیات متعلق
+ * items: اقلام ریز محاسبه (پله‌ها، معافیت‌ها و کسرها) برای نمایش جزئیات.
+ */
+data class CalculationResult(
+    val exempt: Long,
+    val taxable: Long,
+    val tax: Long,
+    val items: List<CalculationItem>? = null
+)
+
+/** یک قلم از جزئیات محاسبه (مثلاً «معافیت سالانه حقوق» یا «پله اول نرخ...») */
+data class CalculationItem(
+    val title: String?,
+    val amount: Long? = null
+)
