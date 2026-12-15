@@ -33,6 +33,27 @@
     <string name="online_support_title">پشتیبانی آنلاین</string>
     <string name="online_support_desc">گفتگوی مستقیم با تیم پشتیبانی</string>
 
+    <!-- محاسبه‌گر مالیاتی (فاز ۵) -->
+    <string name="online_calculator_title">محاسبه‌گر مالیاتی</string>
+    <string name="online_calculator_desc">محاسبه مالیات حقوق و درآمد</string>
+    <string name="calc_title">محاسبه‌گر مالیاتی</string>
+    <string name="calc_type_label">نوع محاسبه</string>
+    <string name="calc_type_salary">حقوق</string>
+    <string name="calc_type_business">درآمد کسب‌وکار</string>
+    <string name="calc_amount_label">مبلغ (ریال)</string>
+    <string name="calc_year_label">سال مالی</string>
+    <string name="calc_submit">محاسبه</string>
+    <string name="calc_calculating">در حال محاسبه…</string>
+    <string name="calc_field_error">مبلغ را به عدد وارد کنید.</string>
+    <string name="calc_error">محاسبه انجام نشد؛ بعداً دوباره تلاش کنید.</string>
+    <string name="calc_result_title">نتیجه محاسبه</string>
+    <string name="calc_result_exempt">بخش معاف از مالیات</string>
+    <string name="calc_result_taxable">درآمد مشمول</string>
+    <string name="calc_result_tax">مالیات متعلق</string>
+    <string name="calc_items_title">اقلام محاسبه</string>
+    <string name="calc_unit_rial">ریال</string>
+    <string name="calc_note">مبالغ بر اساس قوانین سال انتخابی و به ریال است.</string>
+
     <!-- Account & Login -->
     <string name="account_title">حساب کاربری</string>
     <string name="account_not_logged">برای آزمون‌های آنلاین و پشتیبانی، وارد حسابت شو.</string>
