@@ -16,6 +16,7 @@ import tax.app.mehdighobadi.data.AppRepository
 import tax.app.mehdighobadi.data.TaxRepository
 import tax.app.mehdighobadi.databinding.FragmentHomeBinding
 import tax.app.mehdighobadi.theme.ThemeManager
+import tax.app.mehdighobadi.ui.calculator.CalculatorActivity
 import tax.app.mehdighobadi.ui.common.addPressScale
 import tax.app.mehdighobadi.ui.common.animateCounter
 import tax.app.mehdighobadi.ui.common.enterStaggered
@@ -67,9 +68,16 @@ class HomeFragment : Fragment() {
         binding.cardExams.addPressScale(motion)
         binding.cardSupport.addPressScale(motion)
 
+        // محاسبه‌گر مالیاتی (فاز ۵)
+        binding.cardCalculator.setOnClickListener {
+            startActivity(CalculatorActivity.intent(requireContext()))
+        }
+        binding.cardCalculator.addPressScale(motion)
+
         binding.header.enterStaggered(0, motion)
         binding.heroCard.enterStaggered(1, motion)
         binding.onlineSection.enterStaggered(2, motion)
+        binding.cardCalculator.enterStaggered(3, motion)
     }
 
     override fun onResume() {
