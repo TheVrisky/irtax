@@ -66,4 +66,12 @@ interface ApiService {
      */
     @GET("laws")
     suspend fun laws(): ApiEnvelope<LawsPayload>
+
+    // ---------- محاسبه‌گر مالیاتی (فاز ۵) ----------
+    /**
+     * محاسبه مالیات حقوق/درآمد روی سرور (POST calculations).
+     * خروجی: بخش معاف، درآمد مشمول، مالیات متعلق و اقلام ریز محاسبه.
+     */
+    @POST("calculations")
+    suspend fun calculate(@Body body: CalculationRequest): ApiEnvelope<CalculationResult>
 }
