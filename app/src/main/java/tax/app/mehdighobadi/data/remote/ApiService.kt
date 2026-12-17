@@ -67,11 +67,20 @@ interface ApiService {
     @GET("laws")
     suspend fun laws(): ApiEnvelope<LawsPayload>
 
-    // ---------- محاسبه‌گر مالیاتی (فاز ۵) ----------
+    // ---------- محاسبه‌گر مالیاتی (فاز ۵ — قرارداد نهایی سرور) ----------
     /**
-     * محاسبه مالیات حقوق/درآمد روی سرور (POST calculations).
-     * خروجی: بخش معاف، درآمد مشمول، مالیات متعلق و اقلام ریز محاسبه.
+     * سه نوع محاسبه روی یک endpoint (POST calculations)؛ شکل پاسخ به type وابسته است،
+     * پس هر نوع امضای جداگانه با مدل مخصوص پاسخ خودش دارد (Gson فیلدهای غایب را نادیده می‌گیرد):
+     *  salary  → monthlySalary + year   (پاسخ: معاف/مشمول/مالیات + اقلام)
+     *  vat     → amount                 (پاسخ: مبلغ/نرخ/ارزش افزوده/جمع کل)
+     *  penalty → taxAmount + daysLate   (پاسخ: مبلغ مالیات/جریمه/جمع کل + توضیح سرور)
      */
     @POST("calculations")
-    suspend fun calculate(@Body body: CalculationRequest): ApiEnvelope<CalculationResult>
+    suspend fun calculateSalary(@Body body: CalculationRequest): ApiEnvelope<SalaryCalculationResult>
+
+    @POST("calculations")
+    suspend fun calculateVat(@Body body: CalculationRequest): ApiEnvelope<VatCalculationResult>
+
+    @POST("calculations")
+    suspend fun calculatePenalty(@Body body: CalculationRequest): ApiEnvelope<PenaltyCalculationResult>
 }

@@ -84,33 +84,66 @@ data class ConversationMessage(
     val createdAt: String?
 )
 
-// ---------- محاسبه‌گر مالیاتی (فاز ۵) ----------
+// ---------- محاسبه‌گر مالیاتی (فاز ۵ — قرارداد نهایی سرور، مرجع) ----------
 
 /**
- * بدنه درخواست محاسبه مالیات — POST /api/v1/calculations
- * type: نوع محاسبه ("salary" حقوق | "business" درآمد کسب‌وکار)
- * amount: مبلغ ورودی به ریال | year: سال مالی مبنا (شمسی)
- * نکته: مقادیر type با آماده شدن endpoint سرور مطابق قرارداد نهایی نهایی می‌شود.
+ * بدنه درخواست محاسبه — POST /api/v1/calculations
+ * بسته به type فقط فیلدهای مربوطه مقدار می‌گیرند (بقیه null می‌مانند):
+ *  salary  → monthlySalary + year
+ *  vat     → amount
+ *  penalty → taxAmount + daysLate
  */
 data class CalculationRequest(
     val type: String,
-    val amount: Long,
-    val year: Int
+    val monthlySalary: Long? = null,
+    val year: Int? = null,
+    val amount: Long? = null,
+    val taxAmount: Long? = null,
+    val daysLate: Int? = null
 )
 
 /**
- * خروجی محاسبه — همه مبالغ به ریال.
- * exempt: بخش معاف از مالیات | taxable: درآمد مشمول | tax: مالیات متعلق
- * items: اقلام ریز محاسبه (پله‌ها، معافیت‌ها و کسرها) برای نمایش جزئیات.
+ * پاسخ type="salary" — خروجی واقعی سرور:
+ * {year, currency:"TOMAN", monthlySalary, exempt, taxable, tax, items}
+ * exempt: بخش معاف | taxable: مشمول | tax: مالیات متعلق (واحد: تومان)
  */
-data class CalculationResult(
-    val exempt: Long,
-    val taxable: Long,
-    val tax: Long,
+data class SalaryCalculationResult(
+    val year: Int? = null,
+    val currency: String? = null,
+    val monthlySalary: Long? = null,
+    val exempt: Long? = null,
+    val taxable: Long? = null,
+    val tax: Long? = null,
     val items: List<CalculationItem>? = null
 )
 
-/** یک قلم از جزئیات محاسبه (مثلاً «معافیت سالانه حقوق» یا «پله اول نرخ...») */
+/** پاسخ type="vat" — خروجی واقعی سرور: {currency, amount, rate, vat, total} */
+data class VatCalculationResult(
+    val currency: String? = null,
+    val amount: Long? = null,
+    val rate: Double? = null,
+    val vat: Long? = null,
+    val total: Long? = null
+)
+
+/**
+ * پاسخ type="penalty" — خروجی واقعی سرور:
+ * {currency, taxAmount, daysLate, monthlyRate, estimatedDailyRate, penalty,
+ *  total, calculationMethod, notice} — جریمه برآورد روزانه تناسبی است.
+ */
+data class PenaltyCalculationResult(
+    val currency: String? = null,
+    val taxAmount: Long? = null,
+    val daysLate: Int? = null,
+    val monthlyRate: Double? = null,
+    val estimatedDailyRate: Double? = null,
+    val penalty: Long? = null,
+    val total: Long? = null,
+    val calculationMethod: String? = null,
+    val notice: String? = null
+)
+
+/** یک قلم از جزئیات محاسبه حقوق (مثلاً «معافیت سالانه حقوق» یا «پله اول نرخ...») */
 data class CalculationItem(
     val title: String?,
     val amount: Long? = null
