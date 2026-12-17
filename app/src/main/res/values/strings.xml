@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ایرتکس</string>
+    <string name="app_name" translatable="false">Tax Knowledge</string>
     <string name="home_tab">خانه</string>
     <string name="bank_tab">بانک سوالات</string>
     <string name="exams_tab">آزمون آنلاین</string>
@@ -72,7 +72,7 @@
     <string name="account_login">ورود به حساب</string>
     <string name="account_logout">خروج از حساب</string>
     <string name="account_logged_out">از حسابت خارج شدی</string>
-    <string name="login_title">ورود به ایرتکس</string>
+    <string name="login_title">ورود به Tax Knowledge</string>
     <string name="login_subtitle">با حساب سامانه وارد شو تا آزمون‌های آنلاین و پشتیبانی فعال شوند.</string>
     <string name="login_email">ایمیل</string>
     <string name="login_password">رمز عبور</string>
@@ -150,7 +150,7 @@
         همگام‌سازی: هنگام باز شدن برنامه، اگر اینترنت فعال باشد آخرین نسخهٔ قوانین به‌صورت خودکار دریافت و ذخیره می‌شود؛ بدون اینترنت هم نسخهٔ ذخیره‌شده در دسترس است.
     </string>
     <string name="footer_creator">ساخته‌شده توسط</string>
-    <string name="footer_telegram_channel" translatable="false">【آدرس کانال تلگرام سازنده】</string>
+    <string name="footer_telegram_channel" translatable="false">@taxknowledges</string>
     <string name="footer_version">نسخهٔ برنامه: %s</string>
     <string name="settings_appearance">ظاهر</string>
     <string name="settings_dark_mode">حالت نمایش</string>
