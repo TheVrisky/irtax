@@ -14,8 +14,11 @@ android {
         applicationId = "tax.app.mehdighobadi"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0.0"
+        // فاز ۶: هم‌ترازی نسخه با انتشار رسمی v1.0.0
+        // versionCode 3 تا روی دستگاه‌هایی که build های آزمایشی قبلی (کد ۱ و ۲) را دارند
+        // به‌روزرسانی مستقیم نصب شود (downgrade ممکن نیست).
+        versionCode = 3
+        versionName = "1.0.0"
 
         // فاز ۲-ب-نهایی: آدرس پایه API از BuildConfig خوانده می‌شود؛
         // برای Staging فقط همین مقدار عوض می‌شود، نه کد
@@ -26,6 +29,9 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // فاز ۶: امضای release با کلید debug تا APK روی دستگاه نصب شود.
+            // برای انتشار استور، این خط باید با keystore اختصاصی جایگزین شود.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
